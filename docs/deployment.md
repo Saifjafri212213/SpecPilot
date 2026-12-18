@@ -63,8 +63,8 @@ Do not invent a domain or use a URL that has not been tested.
 |---|---:|---|
 | Startup research | 20 | Documented |
 | Originality | 10 | Original product and independently implemented design |
-| UI/UX, backend, database, functionality | 10 | React migration deployed; 18 tests, typecheck, Vite build and public dashboard/API checks passed |
-| AI integration | 10 | Verified live; generated and saved Campus Study Groups using the bounded provider fallback implementation |
+| UI/UX, backend, database, functionality | 10 | React migration deployed; 20 tests, typecheck, Vite build, and live end-to-end project management checks passed |
+| AI integration | 10 | Verified live; generated Campus Library Demo through Gemini 3.1 Flash-Lite after a primary model timeout; validated fallback and persistence |
 | GitHub, code quality, documentation | 10 | Public unpacked source tree, README with three screenshots, and CI workflow included; verify GitHub Actions status separately |
 | Live deployment | 10 | React release live; existing saved data verified |
 | YouTube presentation | 10 | Outline ready; recording pending |
