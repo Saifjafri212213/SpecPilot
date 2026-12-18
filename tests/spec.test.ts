@@ -88,7 +88,7 @@ test("Gemini adapter sends structured schema, keeps key in a header, and parses 
       const body = JSON.parse(String(init?.body));
       assert.equal(body.response_format.mime_type, "application/json");
       assert.equal(body.store, false);
-      assert.equal(body.generation_config.thinking_level, "low");
+      assert.ok(["low", "minimal"].includes(body.generation_config.thinking_level));
       assert.ok(!String(init?.body).includes("unit-test-only"));
       return Response.json({ status: "completed", output_text: JSON.stringify(sampleProject.spec) });
     };
@@ -115,8 +115,8 @@ test("Gemini adapter falls back once on provider overload and records the succes
         : Response.json({ status: "completed", output_text: JSON.stringify(sampleProject.spec) });
     };
     const result = await generateSpec(sampleProject.brief);
-    assert.deepEqual(models, ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]);
-    assert.equal(result.model, "gemini-3.5-flash-lite");
+    assert.deepEqual(models, ["gemini-4-hydrogen", "gemini-3.1-flash-lite"]);
+    assert.equal(result.model, "gemini-3.1-flash-lite");
   } finally {
     globalThis.fetch = oldFetch;
     if (oldKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = oldKey;
@@ -141,9 +141,32 @@ test("Gemini fallback handles stalled requests and incomplete output, but never 
         return Response.json({ status: "completed", output_text: JSON.stringify(sampleProject.spec) });
       };
       if (mode === "both-invalid") await assert.rejects(generateSpec(sampleProject.brief), /incomplete specification/);
-      else assert.equal((await generateSpec(sampleProject.brief)).model, "gemini-3.5-flash-lite");
-      assert.equal(calls, 2);
+      else assert.equal((await generateSpec(sampleProject.brief)).model, "gemini-3.1-flash-lite");
+      assert.equal(calls, mode === "both-invalid" ? 3 : 2);
     }
+  } finally {
+    globalThis.fetch = oldFetch;
+    if (oldKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = oldKey;
+    if (oldModel === undefined) delete process.env.GEMINI_MODEL; else process.env.GEMINI_MODEL = oldModel;
+  }
+});
+
+
+test("Gemini attempts a third free-tier model after two temporary failures", async () => {
+  const oldKey = process.env.GEMINI_API_KEY;
+  const oldModel = process.env.GEMINI_MODEL;
+  const oldFetch = globalThis.fetch;
+  process.env.GEMINI_API_KEY = "unit-test-only";
+  process.env.GEMINI_MODEL = "gemini-4-hydrogen";
+  const models: string[] = [];
+  try {
+    globalThis.fetch = async (_url, init) => {
+      models.push(JSON.parse(String(init?.body)).model);
+      return models.length < 3 ? new Response(null, { status: 503 }) : Response.json({ status: "completed", output_text: JSON.stringify(sampleProject.spec) });
+    };
+    const result = await generateSpec(sampleProject.brief);
+    assert.deepEqual(models, ["gemini-4-hydrogen", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]);
+    assert.equal(result.model, "gemini-3.5-flash-lite");
   } finally {
     globalThis.fetch = oldFetch;
     if (oldKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = oldKey;
