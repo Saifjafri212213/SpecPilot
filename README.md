@@ -4,6 +4,10 @@
 
 SpecPilot turns a software project brief into an editable technical plan: prioritized requirements, user stories, database design, API contracts, a technology stack, risks, and a development roadmap. It is an individual Assignment 8 project by Saif Ullah Jafri.
 
+## Download the source
+
+Download [SpecPilot-React.zip](SpecPilot-React.zip) and extract it into a directory before running the local setup commands below. This initial GitHub release is distributed as a complete source archive; the uncompressed nested folders are inside it.
+
 ## Problem statement
 
 Freelancers, small development teams and computer science students frequently receive incomplete project requirements. Converting a description into an implementable plan takes time, and overlooked requirements can lead to rework. A structured specification provides a shared starting point before implementation.
@@ -200,7 +204,7 @@ These are genuine captures from the live React deployment after successfully gen
 ## Live deployment and portfolio
 
 - **Deployment:** [Live SpecPilot workspace](https://specpilot-nine.vercel.app) — React/Vite release is live; dashboard, API endpoints and persisted data verified. Live Gemini generation verified.
-- **GitHub:** [SpecPilot repository](https://github.com/Saifjafri212213/SpecPilot) — public repository created; source publication is pending.
+- **GitHub:** [SpecPilot repository](https://github.com/Saifjafri212213/SpecPilot) — complete source is published as [SpecPilot-React.zip](SpecPilot-React.zip), containing the original folder structure, dependency lockfile, and tests. Individual nested folders are not yet checked in.
 - **Portfolio domain:** [saifdev.tech](https://saifdev.tech) — SpecPilot is featured in the live portfolio; its project details, live demo link, and GitHub link were verified on the personal domain.
 - **YouTube video:** record a public/unlisted 5–10 minute demonstration once the project is deployed.
 
