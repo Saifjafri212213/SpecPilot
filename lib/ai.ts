@@ -29,14 +29,14 @@ export async function generateSpec(brief: Brief): Promise<{ spec: Spec; model: s
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("Gemini API key is not configured.");
   const primary = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
-  const models = [...new Set([primary, "gemini-3.5-flash-lite", "gemini-4-hydrogen"])].slice(0, 2);
+  const models = [...new Set([primary, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-4-hydrogen"])].slice(0, 3);
   // Reserve time for the fallback even if the first provider call stalls.
   const deadline = Date.now() + 53_000;
   let failure = "Gemini generation is temporarily unavailable. Please try again.";
   for (const [index, model] of models.entries()) {
     const remaining = deadline - Date.now();
     if (remaining <= 0) break;
-    const timeout = Math.min(remaining, index === 0 && models.length > 1 ? 24_000 : remaining);
+    const timeout = Math.min(remaining, index < models.length - 1 ? 16_000 : remaining);
     const signal = AbortSignal.timeout(timeout);
     const started = Date.now();
     try {
@@ -45,7 +45,7 @@ export async function generateSpec(brief: Brief): Promise<{ spec: Spec; model: s
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey, "Api-Revision": "2026-05-20" },
         body: JSON.stringify({
           model, input: buildPrompt(brief), store: false,
-          generation_config: { thinking_level: "low", max_output_tokens: 8192 },
+          generation_config: { thinking_level: model.includes("flash-lite") ? "minimal" : "low", max_output_tokens: 8192 },
           response_format: { type: "text", mime_type: "application/json", schema: specSchema }
         }),
         signal,
@@ -62,7 +62,7 @@ export async function generateSpec(brief: Brief): Promise<{ spec: Spec; model: s
       }
       await response.body?.cancel().catch(() => {});
       console.warn("Gemini upstream HTTP error", { model, status: response.status, elapsedMs: Date.now() - started });
-      if ([408, 429, 500, 502, 503, 504].includes(response.status)) {
+      if ([404, 408, 429, 500, 502, 503, 504].includes(response.status)) {
         failure = response.status === 429 ? "Gemini quota is temporarily exhausted. Try again later." : "Gemini is temporarily overloaded. Please try again.";
         continue;
       }
