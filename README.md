@@ -213,9 +213,9 @@ These are genuine captures from the live React deployment after successfully gen
 - **Deployment:** [Live SpecPilot workspace](https://specpilot-nine.vercel.app) — React/Vite release is live; dashboard, API endpoints and persisted data verified. Live Gemini generation verified.
 - **GitHub:** [SpecPilot repository](https://github.com/Saifjafri212213/SpecPilot) — source code, dependency lockfile, and tests are checked in directly in their original directory structure.
 - **Portfolio domain:** [saifdev.tech](https://saifdev.tech) — SpecPilot is featured in the live portfolio; its project details, live demo link, and GitHub link were verified on the personal domain.
-- **YouTube video:** record a public/unlisted 5–10 minute demonstration once the project is deployed.
+- **YouTube video:** [Watch the SpecPilot project demonstration (unlisted)](https://youtu.be/BzyXrdWP_YU).
 
-See [deployment and acceptance checks](docs/deployment.md) and [presentation outline](docs/presentation.md). Replace pending entries with actual accessible links before submitting the [assignment form](https://forms.gle/vg8gNRuenMmEtS1C7).
+See [deployment and acceptance checks](docs/deployment.md) and [presentation outline](docs/presentation.md). Confirm all links are accessible before submitting the [assignment form](https://forms.gle/vg8gNRuenMmEtS1C7).
 
 ## Proposed business model for SpecPilot
 
