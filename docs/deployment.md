@@ -67,8 +67,8 @@ Do not invent a domain or use a URL that has not been tested.
 | AI integration | 10 | Verified live; generated Campus Library Demo through Gemini 3.1 Flash-Lite after a primary model timeout; validated fallback and persistence |
 | GitHub, code quality, documentation | 10 | Public unpacked source tree, README with three screenshots, and CI workflow included; verify GitHub Actions status separately |
 | Live deployment | 10 | React release live; existing saved data verified |
-| YouTube presentation | 10 | Outline ready; recording pending |
+| YouTube presentation | 10 | Original recording (10:12) uploaded with a custom thumbnail and unlisted visibility; [demo link](https://youtu.be/BzyXrdWP_YU); YouTube processing pending at submission |
 | Personal portfolio domain | 20 | SpecPilot listing and both links verified on saifdev.tech |
-| Total | 100 | Submit only after the required deliverables are accessible |
+| Total | 100 | Assignment submission recorded by Sunstone Google Forms; YouTube processing pending at submission |
 
 No marks are guaranteed. The faculty's evaluation is based on the working submission.
