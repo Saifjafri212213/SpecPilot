@@ -88,6 +88,7 @@ test("Gemini adapter sends structured schema, keeps key in a header, and parses 
       const body = JSON.parse(String(init?.body));
       assert.equal(body.response_format.mime_type, "application/json");
       assert.equal(body.store, false);
+      assert.equal(body.generation_config.thinking_level, "low");
       assert.ok(!String(init?.body).includes("unit-test-only"));
       return Response.json({ status: "completed", output_text: JSON.stringify(sampleProject.spec) });
     };
@@ -116,6 +117,33 @@ test("Gemini adapter falls back once on provider overload and records the succes
     const result = await generateSpec(sampleProject.brief);
     assert.deepEqual(models, ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]);
     assert.equal(result.model, "gemini-3.5-flash-lite");
+  } finally {
+    globalThis.fetch = oldFetch;
+    if (oldKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = oldKey;
+    if (oldModel === undefined) delete process.env.GEMINI_MODEL; else process.env.GEMINI_MODEL = oldModel;
+  }
+});
+
+
+test("Gemini fallback handles stalled requests and incomplete output, but never invents a specification", async () => {
+  const oldKey = process.env.GEMINI_API_KEY;
+  const oldModel = process.env.GEMINI_MODEL;
+  const oldFetch = globalThis.fetch;
+  process.env.GEMINI_API_KEY = "unit-test-only";
+  process.env.GEMINI_MODEL = "gemini-4-hydrogen";
+  try {
+    for (const mode of ["timeout", "incomplete", "both-invalid"]) {
+      let calls = 0;
+      globalThis.fetch = async () => {
+        calls++;
+        if (calls === 1 && mode === "timeout") throw new DOMException("test timeout", "TimeoutError");
+        if (calls === 1 || mode === "both-invalid") return Response.json({ status: "completed", output_text: "{}" });
+        return Response.json({ status: "completed", output_text: JSON.stringify(sampleProject.spec) });
+      };
+      if (mode === "both-invalid") await assert.rejects(generateSpec(sampleProject.brief), /incomplete specification/);
+      else assert.equal((await generateSpec(sampleProject.brief)).model, "gemini-3.5-flash-lite");
+      assert.equal(calls, 2);
+    }
   } finally {
     globalThis.fetch = oldFetch;
     if (oldKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = oldKey;
