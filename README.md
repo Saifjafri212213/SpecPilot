@@ -4,9 +4,14 @@
 
 SpecPilot turns a software project brief into an editable technical plan: prioritized requirements, user stories, database design, API contracts, a technology stack, risks, and a development roadmap. It is an individual Assignment 8 project by Saif Ullah Jafri.
 
-## Download the source
+## Get the source
 
-Download [SpecPilot-React.zip](SpecPilot-React.zip) and extract it into a directory before running the local setup commands below. This initial GitHub release is distributed as a complete source archive; the uncompressed nested folders are inside it.
+```bash
+git clone https://github.com/Saifjafri212213/SpecPilot.git
+cd SpecPilot
+```
+
+The repository contains the unpacked project files. Follow the installation instructions below.
 
 ## Problem statement
 
@@ -124,7 +129,7 @@ Documentation: [Gemini structured outputs](https://ai.google.dev/gemini-api/docs
 Prerequisites: Node.js **22.18+**, npm, a running MongoDB instance or Atlas cluster, and a Gemini API key.
 
 ```bash
-npm install
+npm ci
 # Only if .env.local does not already exist:
 cp -n .env.example .env.local
 ```
@@ -204,7 +209,7 @@ These are genuine captures from the live React deployment after successfully gen
 ## Live deployment and portfolio
 
 - **Deployment:** [Live SpecPilot workspace](https://specpilot-nine.vercel.app) — React/Vite release is live; dashboard, API endpoints and persisted data verified. Live Gemini generation verified.
-- **GitHub:** [SpecPilot repository](https://github.com/Saifjafri212213/SpecPilot) — complete source is published as [SpecPilot-React.zip](SpecPilot-React.zip), containing the original folder structure, dependency lockfile, and tests. Individual nested folders are not yet checked in.
+- **GitHub:** [SpecPilot repository](https://github.com/Saifjafri212213/SpecPilot) — source code, dependency lockfile, and tests are checked in directly in their original directory structure.
 - **Portfolio domain:** [saifdev.tech](https://saifdev.tech) — SpecPilot is featured in the live portfolio; its project details, live demo link, and GitHub link were verified on the personal domain.
 - **YouTube video:** record a public/unlisted 5–10 minute demonstration once the project is deployed.
 
